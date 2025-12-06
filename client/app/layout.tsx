@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ClerkProvider, SignedIn, SignInButton, SignedOut, UserButton, SignOutButton, SignIn, SignUp } from '@clerk/nextjs'
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,12 +24,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
+    <ClerkProvider> 
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      > 
+        <SignedIn>
+          <div className="min-h-screen">
+            <div className="flex items-center justify-end p-4 gap-4">
+              <UserButton />
+              <SignOutButton />
+            </div>
+            {children}
+          </div>
+        </SignedIn>
+        <SignedOut>
+          {children}
+        </SignedOut>
       </body>
     </html>
+    </ClerkProvider>
   );
 }
